@@ -10,7 +10,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 # ---- core library ----
-add_library(engine src/table.cpp src/csv_reader.cpp)
+add_library(engine src/table.cpp src/csv_reader.cpp src/ops.cpp)
 target_include_directories(engine PUBLIC include)
 target_compile_options(engine PRIVATE -Wall -Wextra -Wpedantic)
 
@@ -30,7 +30,7 @@ FetchContent_Declare(googletest
   URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip)
 FetchContent_MakeAvailable(googletest)
 enable_testing()
-add_executable(tests tests/test_table.cpp tests/test_csv_reader.cpp)
+add_executable(tests tests/test_table.cpp tests/test_csv_reader.cpp tests/test_ops.cpp)
 target_link_libraries(tests PRIVATE engine GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(tests)
