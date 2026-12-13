@@ -25,6 +25,7 @@ public:
     size_t num_rows() const;
     size_t num_cols() const { return columns_.size(); }
     const Column& column(const std::string& name) const;
+    const std::vector<Column>& columns() const { return columns_; }
 
 private:
     std::vector<Column> columns_;
